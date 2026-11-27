@@ -192,6 +192,8 @@
         "place_10": {
             "name": "阿拉特神庙",
             "desc": "阿拉特神庙"
-        }
+        },
+        "local_price": "本地价格",
+        "foreign_price": "外宾价格"
     }
 }

@@ -29,7 +29,9 @@ public function index(Request $request): JsonResponse
                 'guests'         => $room->guests,
                 'beds'           => $room->beds,
                 'slug'           => $room->slug,
-                'price'          => $room->price,
+                // 'price'          => $room->price,
+                'local_price'   => $room->local_price,
+                'foreign_price' => $room->foreign_price,
                 'image'          => $room->image_url,
                 'booking_status' => $room->booking_status,
 
@@ -61,7 +63,9 @@ public function index(Request $request): JsonResponse
             'description' => $request->description,
             'guests' => $request->guests,
             'beds' => $request->beds,
-            'price' => $request->price,
+            // 'price' => $request->price,
+            'local_price'   => $room->local_price,
+            'foreign_price' => $room->foreign_price,
         ]);
 
         if ($request->hasFile('image')) {

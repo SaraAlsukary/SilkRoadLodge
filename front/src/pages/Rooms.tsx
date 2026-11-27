@@ -16,7 +16,8 @@ interface ApiRoom {
     description: string;
     guests: number;
     beds: number;
-    price: number;
+    local_price: number;
+    foreign_price: number;
     image?: string;
     booking_status: BookingStatus;
 }
@@ -185,11 +186,21 @@ export default function RoomTypes() {
                                                     </span>
                                                 </div>
                                             </div>
-                                            <div className="flex items-center gap-1 text-md font-semibold px-2 py-1">
+                                            {/* <div className="flex items-center gap-1 text-md font-semibold px-2 py-1">
                                                 {icons.price}
                                                 <span className="font-medium text-base">
                                                     {t(`${room.slug}_price`)}
                                                 </span>
+                                            </div> */}
+                                            <div className="flex flex-col gap-1 text-sm font-semibold px-2 py-1">
+                                                <div className="flex items-center gap-1.5">
+                                                    {icons.price}
+                                                    <span>{t('local_price', 'محلي')}: {room.local_price}</span>
+                                                </div>
+                                                <div className="flex items-center gap-1.5">
+                                                    {icons.price}
+                                                    <span>{t('foreign_price', 'أجنبي')}: {room.foreign_price}</span>
+                                                </div>
                                             </div>
                                         </div>
 

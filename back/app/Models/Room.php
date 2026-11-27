@@ -14,8 +14,16 @@ class Room extends Model implements HasMedia
     use InteractsWithMedia, HasTranslations;
 
     // 1. إزالة booking_status من هنا لأنها قيمة ديناميكية حاسوبية
-    protected $fillable = ['name', 'description', 'guests', 'beds', 'price'];
+    protected $fillable = [
+        'slug', 'name', 'description', 'guests', 'beds', 'local_price', 'foreign_price',
+    ];
 
+    // protected $casts = [
+    //     'name' => 'array',
+    //     'description' => 'array',
+    //     'local_price' => 'decimal:2',
+    //     'foreign_price' => 'decimal:2',
+    // ];  
     // 2. إخبار لارافيل بالحقول التي سيتم ترجمتها تلقائياً
     public array $translatable = ['name', 'description'];
 

@@ -192,6 +192,8 @@
         "place_10": {
             "name": "Temple d'Allat",
             "desc": "Temple d'Allat"
-        }
+        },
+        "local_price": "Tarif local",
+        "foreign_price": "Tarif étranger"
     }
 }

@@ -192,6 +192,8 @@
         "place_10": {
             "name": "Tempel der Allat",
             "desc": "Tempel der Allat"
-        }
+        },
+        "local_price": "Preis für Einheimische",
+        "foreign_price": "Preis für Ausländer"
     }
 }
