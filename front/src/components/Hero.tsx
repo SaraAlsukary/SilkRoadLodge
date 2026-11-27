@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
-import { useTranslation } from 'react-i18next'; // إضافة الاستيراد هنا
+import { useTranslation } from 'react-i18next';
 
 // قائمة الصور الخاصة بالفندق
 const images = [
@@ -18,10 +18,18 @@ const images = [
     "/imgs/11.jpeg",
 ];
 
+const COMPACT_LANGS = ['es', 'fr', 'de'];
+
 export default function Home() {
     const [index, setIndex] = useState(0);
-    const { t, i18n } = useTranslation(); // تفعيل الترجمة في المكون
-    const currentLanguage = i18n.language;
+    const { t, i18n } = useTranslation();
+    const activeLang = (i18n.resolvedLanguage || i18n.language || '').toLowerCase();
+
+    const isCompactLang = COMPACT_LANGS.some((code) => activeLang.startsWith(code));
+    const isArabic = activeLang.startsWith('ar');
+    const isJapanese = activeLang.startsWith('ja');
+    const isEnglish = activeLang.startsWith('en');
+
     // منطق تغيير الصور تلقائياً
     useEffect(() => {
         const timer = setInterval(() => {
@@ -29,6 +37,26 @@ export default function Home() {
         }, 6000);
         return () => clearInterval(timer);
     }, []);
+
+    const headingSizeClass = isCompactLang
+        ? 'text-xl md:text-4xl'
+        : isJapanese
+          ? 'text-2xl md:text-5xl'
+          : isEnglish
+            ? 'text-xl md:text-5xl'
+            : 'text-4xl md:text-7xl';
+
+    const paragraphSizeClass = isCompactLang
+        ? 'text-sm md:text-lg'
+        : isArabic
+          ? 'text-2xl md:text-2xl'
+          : 'text-base md:text-2xl';
+
+    const buttonSizeClass = isCompactLang
+        ? 'text-sm md:text-base'
+        : isArabic
+          ? 'text-2xl'
+          : 'text-base';
 
     return (
         <section className="relative w-full h-120 md:h-screen overflow-hidden">
@@ -56,7 +84,7 @@ export default function Home() {
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.5, duration: 1 }}
-                    className={` text-${currentLanguage === 'ja' ? '2xl' : currentLanguage === 'en' ?'xl' : '4xl'} md:text-${currentLanguage === 'ja' ? '5xl' : currentLanguage==='en'?'5xl' : '7xl'} mb-8 leading-tight`}
+                    className={`${headingSizeClass} mb-8 leading-tight`}
                 >
                     {t('hero_title_1')} <br />
                     <span className="text-silk-sand">{t('hero_title_2')}</span>
@@ -66,16 +94,17 @@ export default function Home() {
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.7, duration: 1 }}
-                    className={` text-${currentLanguage === 'ar' ? '2xl' : 'md'} md:text-2xl opacity-90 mb-12 max-w-2xl`}
+                    className={`${paragraphSizeClass} opacity-90 mb-12 max-w-2xl`}
                 >
                     {t('hero_desc')}
                 </motion.p>
+
                 <NavLink to={'/rooms'}>
                     <motion.div
                         initial={{ y: 20, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ delay: 0.9, duration: 1 }}
-                        className={`group relative px-10 py-4 border cursor-pointer border-silk-sand font-bold text-silk-cream  ${i18n.language === 'ar'?'text-2xl':' text-md'} text-md transition-all duration-500 overflow-hidden hover:text-silk-dark`}
+                        className={`group relative px-10 py-4 border cursor-pointer border-silk-sand font-bold text-silk-cream ${buttonSizeClass} transition-all duration-500 overflow-hidden hover:text-silk-dark`}
                     >
                         <span className="relative z-10">{t('hero_btn')}</span>
                         <div className="absolute inset-0 bg-silk-sand transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-right rtl:origin-right ltr:origin-left"></div>
