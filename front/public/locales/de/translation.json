@@ -194,6 +194,6 @@
             "desc": "Tempel der Allat"
         }
     },
-    "local_price": "Preis für Einheimische",
-    "foreign_price": "Preis für Ausländer"
+    "local_price": "Syrische Gäste",
+    "foreign_price": "Ausländische Gäste"
 }
