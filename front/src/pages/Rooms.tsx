@@ -195,11 +195,11 @@ export default function RoomTypes() {
                                             <div className="flex flex-col gap-1 text-sm font-semibold px-2 py-1">
                                                 <div className="flex items-center gap-1.5">
                                                     {icons.price}
-                                                    <span>{t('local_price', 'محلي')}: {room.local_price}</span>
+                                                    <span>${room.local_price} {t('local_price')} </span>
                                                 </div>
                                                 <div className="flex items-center gap-1.5">
                                                     {icons.price}
-                                                    <span>{t('foreign_price', 'أجنبي')}: {room.foreign_price}</span>
+                                                    <span>${room.foreign_price} {t('foreign_price')} </span>
                                                 </div>
                                             </div>
                                         </div>
