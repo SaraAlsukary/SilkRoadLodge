@@ -3,35 +3,38 @@ import { initReactI18next } from 'react-i18next';
 import HttpBackend from 'i18next-http-backend';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
+// غيّري هذا الرقم/التاريخ كلما عدّلتِ ملفات الترجمة
+const TRANSLATION_VERSION = '2026-11-27-1';
+
 i18n
     .use(HttpBackend)
-    .use(LanguageDetector) // الأداة المسؤولة عن اكتشاف اللغة
+    .use(LanguageDetector)
     .use(initReactI18next)
     .init({
-        // اللغات المدعومة في موقعك بالكامل
-        supportedLngs: ['ar', 'en', 'ja', 'es', 'fr', 'zh','de'],
-
-        fallbackLng: 'en', // اللغة الافتراضية
-
-        // التعديل السحري هنا: يضمن تحميل الرمز بالكامل (مثل zh-CN) دون قصه
+        supportedLngs: ['ar', 'en', 'ja', 'es', 'fr', 'zh', 'de'],
+        fallbackLng: 'en',
         load: 'currentOnly',
-
-        // تحويل الرموز القادمة من المتصفح لتطابق الحروف (مثل إرجاع zh-cn إلى zh-CN القياسية)
         cleanCode: true,
 
         detection: {
-            // الترتيب الذي سيبحث فيه النظام عن اللغة
             order: ['localStorage', 'navigator', 'htmlTag', 'path', 'subdomain'],
-
-            // أين سيتم حفظ لغة المستخدم إذا قام بتغييرها يدوياً
             caches: ['localStorage'],
         },
 
         interpolation: {
-            escapeValue: false, // غير مطلوب مع React
+            escapeValue: false,
         },
+
         backend: {
-            loadPath: '/locales/{{lng}}/{{ns}}.json', // مسار ملفات الترجمة
+            loadPath: '/locales/{{lng}}/{{ns}}.json',
+
+            // يضيف ?v=... تلقائياً إلى طلبات ملفات الترجمة فقط
+            queryStringParams: { v: TRANSLATION_VERSION },
+
+            // يطلب من المتصفح تجاوز الكاش المخزّن لملفات الترجمة
+            requestOptions: {
+                cache: 'no-store',
+            },
         },
     });
 
