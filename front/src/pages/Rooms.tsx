@@ -192,7 +192,7 @@ export default function RoomTypes() {
                                                     {t(`${room.slug}_price`)}
                                                 </span>
                                             </div> */}
-                                            <div className="flex flex-col gap-1 text-sm font-semibold px-2 py-1">
+                                            <div className="flex flex-col gap-1 text-xl font-semibold px-2 py-1">
                                                 <div className="flex items-center gap-1.5">
                                                     {icons.price}
                                                     <span>${room.local_price} {t('local_price')} </span>

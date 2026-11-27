@@ -151,7 +151,7 @@
     "err_capacity_insufficient": "سعة الأسرة المختارة ({{bedCapacity}} أشخاص) لا تكفي لعدد الضيوف المطلوب ({{guestsCount}} أشخاص).",
     "first_name": "الاسم الشخصي",
     "last_name": "اسم العائلة",
-    "location":"موقعنا",
+    "location": "موقعنا",
     "places": {
         "place_1": {
             "name": "مضمار سباق الهجن",
@@ -193,7 +193,7 @@
             "name": "معبد اللات",
             "desc": "معبد اللات"
         }
-        ,"local_price":"السعر المحلي"
-        ,"foreign_price":"السعر الأجنبي"
-    }
+    },
+    "local_price": "السعر المحلي",
+    "foreign_price": "السعر الأجنبي"
 }
