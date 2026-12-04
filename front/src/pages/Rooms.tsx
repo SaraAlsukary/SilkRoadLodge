@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useRooms } from '../hooks/useRooms';
 import { NavLink } from 'react-router-dom';
+import { RoomsMarquee } from '../components/RoomsMarquee';
 
 interface BookingStatus {
     is_booked: boolean;
@@ -23,7 +24,7 @@ interface ApiRoom {
 }
 
 interface IMergedRooms extends ApiRoom {
-    displayImage: string;
+    displayImage?: string;
     icon: React.JSX.Element;
 }
 
@@ -55,12 +56,12 @@ export default function RoomTypes() {
     const { t, i18n } = useTranslation();
     const currentLanguage = i18n.language;
 
-    const localRoomsConfig: Record<string, { icon: React.JSX.Element; fallbackImage: string }> = {
-        single_room: { icon: icons.single, fallbackImage: '/imgs/rooms/5.PNG' },
-        double_room: { icon: icons.double, fallbackImage: '/imgs/rooms/4.PNG' },
-        twin_room: { icon: icons.double, fallbackImage: '/imgs/rooms/1.JPG' },
-        triple_room: { icon: icons.double, fallbackImage: '/imgs/rooms/3.PNG' },
-        quad_room: { icon: icons.double, fallbackImage: '/imgs/rooms/2.JPG' }
+    const localRoomsConfig: Record<string, { icon: React.JSX.Element; image?: string }> = {
+        single_room: { icon: icons.single, image: '/imgs/rooms/5.PNG' },
+        double_room: { icon: icons.double, image: '/imgs/rooms/4.PNG' },
+        twin_room: { icon: icons.double, image: '/imgs/rooms/1.JPG' },
+        triple_room: { icon: icons.double, image: '/imgs/rooms/3.PNG' },
+        quad_room: { icon: icons.double, image: '/imgs/rooms/2.JPG' }
     };
 
     if (isLoading) {
@@ -95,21 +96,20 @@ export default function RoomTypes() {
         );
     }
 
-    const mergedRooms = apiRooms?.map((apiRoom: ApiRoom) => {
-        const config = localRoomsConfig[apiRoom.slug] || {
-            icon: icons.single,
-            fallbackImage: 'https://placehold.co/600x400/8B5E3C/F3E9DC?text=Silk+Road+Hotel'
-        };
+    const mergedRooms: IMergedRooms[] = apiRooms?.map((apiRoom: ApiRoom) => {
+        const config = localRoomsConfig[apiRoom.slug] || { icon: icons.single };
         return {
             ...apiRoom,
             icon: config.icon,
-            displayImage: apiRoom.image || config.fallbackImage
+            displayImage: apiRoom.image || config.image
         };
     }) || [];
 
     return (
         <section className="min-h-screen py-20 px-4 md:px-8 bg-silk-cream text-silk-dark transition-colors duration-300">
             <div className="max-w-6xl mx-auto">
+
+                <RoomsMarquee speed={32} />
 
                 <div className="text-center mb-16">
                     <motion.h2 initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-5xl font-bold text-silk-brown mb-4 tracking-wide">
@@ -131,30 +131,20 @@ export default function RoomTypes() {
                                 viewport={{ once: true }}
                                 whileHover={{ y: -8 }}
                                 transition={{ duration: 0.4, delay: index * 0.05 }}
-                                // 1. أضفنا (flex flex-col h-full) للكارد الأب ليقبل التمدد بشكل سليم
-                                className="group bg-[#49392a] border border-silk-sand/70  rounded-xl overflow-hidden shadow-sm hover:shadow-2xl hover:border-silk-sand/50 transition-all duration-300 flex flex-col h-full"
+                                className="group bg-[#49392a] border border-silk-sand/70 rounded-xl overflow-hidden shadow-sm hover:shadow-2xl hover:border-silk-sand/50 transition-all duration-300 flex flex-col h-full"
                             >
-                                {/* قسم الصورة */}
-                                {/* 2. أضفنا shrink-0 لمنع الصورة من الانكماش إذا طال النص جداً */}
-                                <div className="h-56 w-full shrink-0 overflow-hidden relative">
-                                    <img
-                                        src={room.displayImage}
-                                        alt={room.name}
-                                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                                        onError={(e) => {
-                                            const target = e.target as HTMLImageElement;
-                                            target.src = "https://placehold.co/600x400/8B5E3C/F3E9DC?text=Silk+Road+Hotel";
-                                        }}
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-                                </div>
+                                {room.displayImage && (
+                                    <div className="h-56 w-full shrink-0 overflow-hidden relative">
+                                        <img
+                                            src={room.displayImage}
+                                            alt={room.name}
+                                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                                    </div>
+                                )}
 
-                                {/* الحاوية الرئيسية للمحتوى */}
-                                {/* 3. أضفنا flex-grow لتأخذ باقي مساحة الكارد */}
                                 <div className="text-[#f6dbbc] flex flex-col flex-grow">
-
-                                    {/* القسم العلوي: العنوان والوصف */}
-                                    {/* 4. أضفنا flex-grow هنا ليتكفل هذا القسم بملء أي فراغ ويدفع ما تحته للأسفل */}
                                     <div className="p-5 pb-2 flex-grow">
                                         <div className="mb-2">
                                             <h3 className="text-2xl font-bold">
@@ -166,11 +156,7 @@ export default function RoomTypes() {
                                         </p>
                                     </div>
 
-                                    {/* القسم السفلي: الأيقونات والزر مع التدرج اللوني */}
-                                    {/* 5. أضفنا mt-auto لضمان التصاقه بالأسفل، و shrink-0 لمنع انكماشه */}
                                     <div className="p-5 bg-gradient-to-b from-[#49392a] to-[#f6dbbc]/80 backdrop-blur-sm mt-auto shrink-0">
-
-                                        {/* 3. الخط والأيقونات */}
                                         <div className="flex flex-wrap items-center justify-between gap-3 pt-3 pb-4 border-t border-white/20">
                                             <div className="flex items-center justify-between gap-3 w-full text-md font-bold">
                                                 <div className="flex items-center gap-1">
@@ -186,12 +172,7 @@ export default function RoomTypes() {
                                                     </span>
                                                 </div>
                                             </div>
-                                            {/* <div className="flex items-center gap-1 text-md font-semibold px-2 py-1">
-                                                {icons.price}
-                                                <span className="font-medium text-base">
-                                                    {t(`${room.slug}_price`)}
-                                                </span>
-                                            </div> */}
+
                                             <div className="flex flex-col gap-1 text-xl font-semibold px-2 py-1">
                                                 <div className="flex items-center gap-1.5">
                                                     {icons.price}
@@ -204,7 +185,6 @@ export default function RoomTypes() {
                                             </div>
                                         </div>
 
-                                        {/* 4. الزر */}
                                         <div>
                                             <NavLink
                                                 to={`/booking?room=${room.id}`}
@@ -213,7 +193,6 @@ export default function RoomTypes() {
                                                 {t('book_now', 'احجز الآن')}
                                             </NavLink>
                                         </div>
-
                                     </div>
                                 </div>
                             </motion.div>
@@ -224,46 +203,3 @@ export default function RoomTypes() {
         </section>
     );
 }
-//  <div className="p-6 flex-grow">
-//                                     <div className="flex justify-between items-start mb-3">
-//                                         <h3 className="text-2xl font-bold text-silk-brown group-hover:text-silk-dark transition-colors duration-300">
-//                                             {room.name}
-//                                         </h3>
-//                                     </div>
-//                                     <p className="text-silk-dark/80 font-medium text-xl leading-relaxed mb-4 min-h-[48px]">
-//                                         {room.description}
-//                                     </p>
-//                                 </div>
-
-//                                 <div className="px-6 pb-6 space-y-4">
-//                                     <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-t-silk-brown">
-//                                         <div className="flex items-center justify-between gap-3 w-full text-md font-bold text-silk-brown/90">
-//                                             <div className="flex items-center gap-1">
-//                                                 {room.icon}
-//                                                 <span>
-//                                                     <span className='font-arabic font-bold text-xl'>{room.guests}</span>{' '}{t('guest_count')}
-//                                                 </span>
-//                                             </div>
-//                                             <div className="flex items-center gap-1">
-//                                                 {icons.bed}
-//                                                 <span>
-//                                                     <span className='font-arabic font-bold text-xl'>{room.beds}</span>{' '}{t(room.beds === 1 ? 'bed_single' : 'bed_plural')}
-//                                                 </span>
-//                                             </div>
-//                                         </div>
-//                                         <div className="flex items-center gap-1 text-md font-semibold text-silk-brown/90 px-2 py-1">
-//                                             {icons.price}
-//                                             <span className="font-medium text-base">
-//                                                 {t(`${room.slug}_price`)}
-//                                             </span>
-//                                         </div>
-//                                     </div>
-
-//                                     {/* 🌟 الزر يظل متاحاً دائماً ليسمح بالحجوزات المستقبلية */}
-//                                     <NavLink
-//                                         to={`/booking?room=${room.id}`}
-//                                         className="block text-center w-full py-2.5 rounded-lg bg-silk-brown border border-silk-brown text-silk-cream font-bold text-lg tracking-wider transition-all duration-300 hover:bg-silk-dark hover:text-silk-cream hover:border-silk-brown/30 cursor-pointer"
-//                                     >
-//                                         {t('book_now', 'احجز الآن')}
-//                                     </NavLink>
-//                                 </div>
