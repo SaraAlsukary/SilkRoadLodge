@@ -109,8 +109,7 @@ export default function RoomTypes() {
         <section className="min-h-screen py-20 px-4 md:px-8 bg-silk-cream text-silk-dark transition-colors duration-300">
             <div className="max-w-6xl mx-auto">
 
-                <RoomsMarquee speed={32} />
-
+                <RoomsMarquee pauseDuration={2300} transitionDuration={0.7} />
                 <div className="text-center mb-16">
                     <motion.h2 initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-5xl font-bold text-silk-brown mb-4 tracking-wide">
                         {t('rooms_title')}
