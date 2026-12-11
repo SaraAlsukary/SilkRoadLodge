@@ -21,6 +21,7 @@ const DEFAULT_MARQUEE_ITEMS: MarqueeImageItem[] = [
     { id: '3', src: '/imgs/marquees/3.jpg', alt: 'صورة 3' },
     { id: '4', src: '/imgs/marquees/4.jpg', alt: 'صورة 4' },
     { id: '5', src: '/imgs/marquees/5.jpg', alt: 'صورة 5' },
+    { id: '6', src: '/imgs/marquees/7.jpg', alt: 'صورة 6' },
     { id: '7', src: '/imgs/marquees/7.jpg', alt: 'صورة 7' },
     { id: '8', src: '/imgs/marquees/8.jpg', alt: 'صورة 8' },
     { id: '9', src: '/imgs/marquees/9.jpg', alt: 'صورة 9' },
