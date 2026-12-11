@@ -3,9 +3,19 @@ import { NavLink } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
-export default function Header() {
+interface HeaderProps {
+    /** مسار صورة اللوغو (يمكن تغييره أو تمريره من الخارج) */
+    logoSrc?: string;
+    logoAlt?: string;
+}
+
+export default function Header({
+    logoSrc = "/logo.png",
+    logoAlt = "فندق طريق الحرير - Silk Road Lodge",
+}: HeaderProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [isLangMenuOpen, setIsLangMenuOpen] = useState(false); // حالة القائمة المنسدلة للغات
+    const [logoBroken, setLogoBroken] = useState(false);
     const { t, i18n } = useTranslation();
     const langMenuRef = useRef<HTMLDivElement>(null);
 
@@ -30,6 +40,10 @@ export default function Header() {
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
+    useEffect(() => {
+        setLogoBroken(false);
+    }, [logoSrc]);
+
     const changeLanguage = (lng: string) => {
         i18n.changeLanguage(lng);
         setIsLangMenuOpen(false); // إغلاق قائمة اللغات بعد الاختيار
@@ -49,14 +63,30 @@ export default function Header() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-24">
 
-                    {/* اللوجو */}
+                    {/* صورة اللوغو */}
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
-                        className="flex flex-col items-center"
+                        className="flex items-center shrink-0"
                     >
-                        <span className="font-arabic text-2xl text-silk-dark leading-none">فندق طريق الحرير</span>
-                        <span className="font-english text-xs text-silk-brown tracking-[0.2em] mt-1">SILK ROAD LODGE</span>
+                        <NavLink
+                            to="/"
+                            aria-label={logoAlt}
+                            className="flex items-center focus:outline-none"
+                        >
+                            {!logoBroken ? (
+                                <img
+                                    src={logoSrc}
+                                    alt={logoAlt}
+                                    className="h-20 sm:h-20 w-auto object-contain transition-transform duration-300 hover:scale-105"
+                                    onError={() => setLogoBroken(true)}
+                                />
+                            ) : (
+                                <span className="font-arabic text-xl text-silk-dark">
+                                    {logoAlt}
+                                </span>
+                            )}
+                        </NavLink>
                     </motion.div>
 
                     {/* القائمة للشاشات الكبيرة */}
