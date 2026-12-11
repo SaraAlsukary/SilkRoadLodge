@@ -16,11 +16,11 @@ interface RoomsMarqueeProps {
 }
 
 const DEFAULT_MARQUEE_ITEMS: MarqueeImageItem[] = [
-    { id: '1', src: '/imgs/marquees/1.JPG', alt: 'صورة 1' },
-    { id: '2', src: '/imgs/marquees/2.JPG', alt: 'صورة 2' },
-    { id: '3', src: '/imgs/marquees/3.PNG', alt: 'صورة 3' },
-    { id: '4', src: '/imgs/marquees/4.PNG', alt: 'صورة 4' },
-    { id: '5', src: '/imgs/marquees/5.PNG', alt: 'صورة 5' },
+    { id: '1', src: '/imgs/marquees/1.jpg', alt: 'صورة 1' },
+    { id: '2', src: '/imgs/marquees/2.jpg', alt: 'صورة 2' },
+    { id: '3', src: '/imgs/marquees/3.jpg', alt: 'صورة 3' },
+    { id: '4', src: '/imgs/marquees/4.jpg', alt: 'صورة 4' },
+    { id: '5', src: '/imgs/marquees/5.jpg', alt: 'صورة 5' },
     { id: '7', src: '/imgs/marquees/7.jpg', alt: 'صورة 7' },
     { id: '8', src: '/imgs/marquees/8.jpg', alt: 'صورة 8' },
     { id: '9', src: '/imgs/marquees/9.jpg', alt: 'صورة 9' },
@@ -281,11 +281,10 @@ export const RoomsMarquee: React.FC<RoomsMarqueeProps> = ({
                             key={`${item.id}-${idx}`}
                             data-marquee-card="true"
                             dir="rtl"
-                            className={`relative w-64 sm:w-72 md:w-80 h-70 md:h-70 shrink-0 rounded-xl overflow-hidden border transition-all duration-500 ${
-                                isFocused
+                            className={`relative w-64 sm:w-72 md:w-80 h-70 md:h-70 shrink-0 rounded-xl overflow-hidden border transition-all duration-500 ${isFocused
                                     ? 'scale-105 opacity-100 z-10 border-silk-sand shadow-lg ring-2 ring-silk-sand/50'
                                     : 'scale-95 opacity-70 border-silk-sand/40 shadow-sm'
-                            } bg-[#49392a]`}
+                                } bg-[#49392a]`}
                         >
                             <img
                                 src={item.src}

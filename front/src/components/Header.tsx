@@ -78,7 +78,7 @@ export default function Header({
                                 <img
                                     src={logoSrc}
                                     alt={logoAlt}
-                                    className="h-20 sm:h-20 w-auto object-contain transition-transform duration-300 hover:scale-105"
+                                    className="h-20 sm:h-20k w-auto object-contain transition-transform duration-300 hover:scale-105"
                                     onError={() => setLogoBroken(true)}
                                 />
                             ) : (
